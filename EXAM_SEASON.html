@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXAM SEASON — Sourabh's Arc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --biz: #3d8eff;
+    --bio: #00d48a;
+    --cs:  #c84bff;
+    --gold: #ffc444;
+    --bg: #06060f;
+    --surface: #0c0c1a;
+    --surface2: #0f0f1f;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e8f4;
+    --muted: rgba(232,232,244,0.4);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html, body {
+    width: 100%; min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px
+    );
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 260px;
+    background: radial-gradient(ellipse, rgba(255,196,68,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .main-title {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 10vw, 90px);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 0 60px rgba(255,196,68,0.2);
+  }
+
+  .title-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .live-clock {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .big-quote-section {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255,196,68,0.04) 0%, transparent 100%);
+    text-align: center;
+  }
+
+  .big-quote-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.7;
+  }
+
+  .big-quote-text {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3.5vw, 32px);
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1.25;
+    max-width: 760px;
+    margin: 0 auto 10px;
+    text-shadow: 0 0 40px rgba(255,196,68,0.12);
+    transition: opacity 0.3s;
+  }
+
+  .big-quote-attr {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .quote-nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .quote-btn {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+
+  .quote-btn:hover {
+    color: var(--gold);
+    border-color: rgba(255,196,68,0.3);
+    background: rgba(255,196,68,0.05);
+  }
+
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-cell {
+    background: var(--surface);
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .stat-val.gold { color: var(--gold); }
+  .stat-val.green { color: var(--bio); }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .ticker {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ticker-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .ticker-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    white-space: nowrap;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .ticker-content {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .card {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .card:hover { background: #10101f; }
+
+  .card-glow {
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    opacity: 0.05;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover .card-glow { opacity: 0.1; }
+
+  .card-inner { padding: 1.4rem; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.85rem;
+  }
+
+  .card-subject {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid;
+  }
+
+  .card-subject.biz { color: var(--biz); border-color: rgba(61,142,255,0.3); background: rgba(61,142,255,0.08); }
+  .card-subject.bio { color: var(--bio); border-color: rgba(0,212,138,0.3); background: rgba(0,212,138,0.08); }
+  .card-subject.cs  { color: var(--cs);  border-color: rgba(200,75,255,0.3); background: rgba(200,75,255,0.08); }
+
+  .card-rank {
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 1;
+    opacity: 0.05;
+    color: #fff;
+  }
+
+  .card-paper {
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 3px;
+    line-height: 1.1;
+  }
+
+  .card-date {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-vibe {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: rgba(255,196,68,0.75);
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .digits {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: end;
+    margin-bottom: 0.85rem;
+  }
+
+  .dblock { text-align: center; }
+
+  .dnum {
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 1;
+    color: #fff;
+    display: block;
+    min-width: 48px;
+  }
+
+  .dnum.flash { animation: numFlash 0.18s ease-out; }
+
+  @keyframes numFlash {
+    0%  { opacity:0.3; transform:translateY(-3px); }
+    100%{ opacity:1;   transform:translateY(0); }
+  }
+
+  .dlabel {
+    font-family: var(--font-mono);
+    font-size: 7px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .dsep {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: rgba(255,255,255,0.12);
+    padding: 0 2px;
+    padding-bottom: 12px;
+    align-self: end;
+  }
+
+  .progress-track {
+    height: 2px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 1px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 1px;
+    transition: width 1s linear;
+    position: relative;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: inherit;
+    filter: brightness(2);
+    border-radius: 1px;
+  }
+
+  .progress-fill.biz { background: var(--biz); }
+  .progress-fill.bio { background: var(--bio); }
+  .progress-fill.cs  { background: var(--cs); }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .progress-pct {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--muted);
+  }
+
+  .urgency {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  .urgency.calm { color: rgba(255,255,255,0.28); }
+  .urgency.good { color: var(--bio); background: rgba(0,212,138,0.08); }
+  .urgency.warn { color: var(--gold); background: rgba(255,196,68,0.1); animation: softPulse 2s ease-in-out infinite; }
+  .urgency.hype { color: var(--gold); background: rgba(255,196,68,0.16); animation: softPulse 0.9s ease-in-out infinite; }
+
+  @keyframes softPulse { 0%,100%{opacity:1} 50%{opacity:0.55} }
+
+  .card-mini-quote {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    color: rgba(255,255,255,0.28);
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .done-card { opacity: 0.35; }
+
+  .done-stamp {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%) rotate(-10deg);
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: var(--bio);
+    border: 2px solid var(--bio);
+    padding: 4px 14px;
+    letter-spacing: 0.08em;
+    opacity: 0.55;
+    pointer-events: none;
+    white-space: nowrap;
+    border-radius: 4px;
+    z-index: 5;
+  }
+
+  footer {
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-freedom {
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .footer-msg {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.07em;
+    line-height: 1.6;
+  }
+
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.07);
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="main-title">EXAM SEASON</div>
+    <div class="title-tag">Sourabh's Arc · AQA Business · WJEC Biology · OCR CS · You've got this.</div>
+    <div class="live-clock" id="live-clock">—</div>
+  </header>
+
+  <div class="big-quote-section">
+    <div class="big-quote-label">Your fuel for today</div>
+    <div class="big-quote-text" id="big-quote">—</div>
+    <div class="big-quote-attr" id="big-attr">—</div>
+    <div class="quote-nav">
+      <button class="quote-btn" onclick="prevQuote()">← prev</button>
+      <button class="quote-btn" onclick="nextQuote()">next →</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-cell">
+      <div class="stat-val gold" id="stat-days">—</div>
+      <div class="stat-label">Days to first exam</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="stat-exams">8</div>
+      <div class="stat-label">Exams to conquer</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val green" id="stat-done">0</div>
+      <div class="stat-label">Exams survived</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="stat-remain">8</div>
+      <div class="stat-label">Still to go</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val gold" id="stat-freedom">—</div>
+      <div class="stat-label">Days to freedom</div>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-dot"></div>
+    <div class="ticker-label">Up next</div>
+    <div class="ticker-content" id="ticker-content">Calculating...</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <div class="footer-freedom" id="footer-freedom">—</div>
+    <div class="footer-msg" id="footer-msg">All times from your device clock · It keeps ticking whether you watch it or not</div>
+    <div class="footer-tagline">THE WORK YOU PUT IN NOW IS THE GRADE YOU SEE IN AUGUST</div>
+  </footer>
+
+</div>
+
+<script>
+const EXAMS = [
+  { subject:"Business", code:"biz", paper:"Paper 1", date:"2026-05-13T09:00:00", start:"2026-04-27T00:00:00", rank:1,
+    vibe:"Formulae. MCQs. Essay plans. You know this material.",
+    cardQuote:"Every formula you drilled is a mark already banked." },
+  { subject:"Business", code:"biz", paper:"Paper 2", date:"2026-05-19T09:00:00", start:"2026-04-27T00:00:00", rank:2,
+    vibe:"Case data. 16-mark structure. FOR + AGAINST + conclusion.",
+    cardQuote:"Structure + evidence + your own judgement. That's all they want." },
+  { subject:"Biology",  code:"bio", paper:"Component 1", date:"2026-06-04T13:00:00", start:"2026-04-27T00:00:00", rank:3,
+    vibe:"Krebs yields. ATP synthesis. Photosynthesis. 20 min/day.",
+    cardQuote:"Daily reps beat last-minute marathons every single time." },
+  { subject:"Business", code:"biz", paper:"Paper 3", date:"2026-06-09T09:00:00", start:"2026-04-27T00:00:00", rank:4,
+    vibe:"Big evaluation. Weigh both sides. Land a real conclusion.",
+    cardQuote:"'On balance...' — three words that earn you the top band." },
+  { subject:"CS",       code:"cs",  paper:"Paper 1", date:"2026-06-10T09:00:00", start:"2026-04-27T00:00:00", rank:5,
+    vibe:"LMC. Boolean. Number systems. Trace it on paper.",
+    cardQuote:"You built Root Bound from scratch. You can trace an algorithm." },
+  { subject:"Biology",  code:"bio", paper:"Component 2", date:"2026-06-12T09:00:00", start:"2026-04-27T00:00:00", rank:6,
+    vibe:"Genetics crosses. Hardy-Weinberg. Chi-squared. One per day.",
+    cardQuote:"One diagram a day from now is ten marks banked by exam day." },
+  { subject:"Biology",  code:"bio", paper:"Component 3", date:"2026-06-16T09:00:00", start:"2026-04-27T00:00:00", rank:7,
+    vibe:"Dissociation curves. Haemoglobin QER. Option C. You've got it.",
+    cardQuote:"Write the QER in prose, timed, from memory. Do that three times." },
+  { subject:"CS",       code:"cs",  paper:"Paper 2", date:"2026-06-17T09:00:00", start:"2026-04-27T00:00:00", rank:8,
+    vibe:"Dijkstra. BST. Merge sort. Pseudocode clean. Final boss.",
+    cardQuote:"Last exam. Make it count. Then it's done forever." },
+];
+
+const QUOTES = [
+  { text:"You don't rise to the level of your goals. You fall to the level of your systems.", attr:"James Clear" },
+  { text:"It always seems impossible until it's done.", attr:"Nelson Mandela" },
+  { text:"Hard work beats talent when talent doesn't work hard.", attr:"Tim Notke" },
+  { text:"You built a whole game from scratch. You can handle an essay question.", attr:"— literally true about you" },
+  { text:"Don't watch the clock. Do what it does. Keep going.", attr:"Sam Levenson" },
+  { text:"Success is the sum of small efforts repeated day in and day out.", attr:"Robert Collier" },
+  { text:"The pain of discipline is far less than the pain of regret.", attr:"Unknown" },
+  { text:"You are allowed to be both a work in progress and a masterpiece at the same time.", attr:"Sophia Bush" },
+  { text:"20 minutes of active recall today beats 3 hours of passive reading the night before.", attr:"— your revision guide" },
+  { text:"Champions aren't made in the gym. They're made from the stuff deep inside them.", attr:"Muhammad Ali" },
+  { text:"Motivation gets you started. Habit keeps you going.", attr:"Jim Ryun" },
+  { text:"The harder you work for something, the greater you'll feel when you achieve it.", attr:"Unknown" },
+  { text:"You've survived 100% of your worst days so far. Your record is undefeated.", attr:"Unknown" },
+  { text:"Believe you can and you're halfway there.", attr:"Theodore Roosevelt" },
+  { text:"Results happen over time, not overnight. Work hard, stay consistent, be patient.", attr:"Unknown" },
+  { text:"The only person you should try to be better than is who you were yesterday.", attr:"Unknown" },
+  { text:"Your future self is watching you right now through your memories. Make them proud.", attr:"Unknown" },
+  { text:"The exam is not a reading task. It's a writing task. Train accordingly.", attr:"— your revision guide" },
+  { text:"Tough times never last, but tough people do.", attr:"Robert H. Schuller" },
+  { text:"Do something today that your future self will thank you for.", attr:"Sean Patrick Flanery" },
+  { text:"It's not about being the best. It's about being better than you were yesterday.", attr:"Unknown" },
+  { text:"One genetics diagram a day. One conversion a day. One formula a day. It adds up.", attr:"— your revision guide" },
+  { text:"The secret of getting ahead is getting started. That's literally it.", attr:"Mark Twain" },
+  { text:"Every expert was once a beginner who refused to give up.", attr:"Unknown" },
+  { text:"Stop waiting to feel motivated. Start, and the motivation will follow.", attr:"Unknown" },
+  { text:"You didn't come this far to only come this far.", attr:"Unknown" },
+  { text:"Feelings of motivation come and go. The decision to show up is yours alone.", attr:"Unknown" },
+  { text:"You don't have to be great to start, but you have to start to be great.", attr:"Zig Ziglar" },
+  { text:"Small daily improvements over time lead to stunning results.", attr:"Robin Sharma" },
+  { text:"The difference between try and triumph is a little umph.", attr:"Marvin Phillips" },
+];
+
+const GLOW = { biz:"#3d8eff", bio:"#00d48a", cs:"#c84bff" };
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function getRem(dateStr){
+  const diff = new Date(dateStr) - new Date();
+  if(diff <= 0) return null;
+  const s = Math.floor(diff/1000);
+  return { d:Math.floor(s/86400), h:Math.floor((s%86400)/3600), m:Math.floor((s%3600)/60), s:s%60, ms:diff };
+}
+
+function getPct(startStr, endStr){
+  const now=new Date(), s=new Date(startStr), e=new Date(endStr);
+  return Math.max(0, Math.min(100, ((now-s)/(e-s))*100));
+}
+
+function fmtDate(str){
+  return new Date(str).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+}
+
+function urgency(rem){
+  if(!rem) return {text:'Survived ✓', cls:'calm'};
+  if(rem.d===0 && rem.h<2) return {text:"IT'S EXAM DAY — YOU'RE READY", cls:'hype'};
+  if(rem.d===0) return {text:'TODAY — go smash it', cls:'hype'};
+  if(rem.d<=2)  return {text:`${rem.d}d — final push, you've got this`, cls:'hype'};
+  if(rem.d<=7)  return {text:`${rem.d} days — lock it in`, cls:'warn'};
+  if(rem.d<=14) return {text:`${rem.d} days — building momentum`, cls:'good'};
+  return {text:`${rem.d} days — solid prep time`, cls:'calm'};
+}
+
+let qIdx = 0;
+function initQ(){ const d=new Date(); qIdx=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000)%QUOTES.length; }
+function showQ(){
+  const q=QUOTES[qIdx];
+  const el=document.getElementById('big-quote');
+  el.style.opacity='0';
+  setTimeout(()=>{ el.textContent=q.text; el.style.opacity='1'; },200);
+  document.getElementById('big-attr').textContent='— '+q.attr;
+}
+function nextQuote(){ qIdx=(qIdx+1)%QUOTES.length; showQ(); }
+function prevQuote(){ qIdx=(qIdx-1+QUOTES.length)%QUOTES.length; showQ(); }
+
+initQ(); showQ();
+
+// Build cards
+const grid=document.getElementById('grid');
+const prevD={};
+
+EXAMS.forEach((ex,i)=>{
+  prevD[i]={d:-1,h:-1,m:-1,s:-1};
+  const card=document.createElement('div');
+  card.className='card'; card.id=`card-${i}`;
+  card.innerHTML=`
+    <div class="card-glow" style="background:${GLOW[ex.code]}"></div>
+    <div class="card-inner">
+      <div class="card-top">
+        <span class="card-subject ${ex.code}">${ex.subject}</span>
+        <span class="card-rank">${String(ex.rank).padStart(2,'0')}</span>
+      </div>
+      <div class="card-paper">${ex.paper}</div>
+      <div class="card-date">${fmtDate(ex.date)}</div>
+      <div class="card-vibe">${ex.vibe}</div>
+      <div class="digits">
+        <div class="dblock"><span class="dnum" id="D-d-${i}">00</span><span class="dlabel">days</span></div>
+        <div class="dsep">:</div>
+        <div class="dblock"><span class="dnum" id="D-h-${i}">00</span><span class="dlabel">hrs</span></div>
+        <div class="dsep">:</div>
+        <div class="dblock"><span class="dnum" id="D-m-${i}">00</span><span class="dlabel">min</span></div>
+        <div class="dsep">:</div>
+        <div class="dblock"><span class="dnum" id="D-s-${i}">00</span><span class="dlabel">sec</span></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ${ex.code}" id="bar-${i}" style="width:0%"></div>
+      </div>
+      <div class="progress-meta" style="margin-top:6px">
+        <span class="progress-pct" id="pct-${i}">0% prep window used</span>
+        <span class="urgency calm" id="urg-${i}"></span>
+      </div>
+      <div class="card-mini-quote">"${ex.cardQuote}"</div>
+    </div>`;
+  grid.appendChild(card);
+});
+
+function setNum(id,val,prev){
+  const el=document.getElementById(id); if(!el) return;
+  const str=pad(val);
+  if(str!==pad(prev)){ el.textContent=str; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+}
+
+function tick(){
+  const now=new Date();
+  document.getElementById('live-clock').textContent=
+    now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+    +' — '+now.toLocaleTimeString('en-GB');
+
+  let minMs=Infinity, nextIdx=-1, doneCount=0;
+
+  EXAMS.forEach((ex,i)=>{
+    const rem=getRem(ex.date), pct=getPct(ex.start,ex.date);
+    const card=document.getElementById(`card-${i}`); if(!card) return;
+
+    if(!rem){
+      doneCount++;
+      if(!card.classList.contains('done-card')){
+        card.classList.add('done-card');
+        const stamp=document.createElement('div');
+        stamp.className='done-stamp'; stamp.textContent='DONE ✓';
+        card.appendChild(stamp);
+      }
+      ['D-d','D-h','D-m','D-s'].forEach(p=>{ const el=document.getElementById(`${p}-${i}`); if(el) el.textContent='00'; });
+      const b=document.getElementById(`bar-${i}`); if(b) b.style.width='100%';
+      const p=document.getElementById(`pct-${i}`); if(p) p.textContent='Complete';
+      const u=document.getElementById(`urg-${i}`); if(u){ u.textContent='Survived ✓'; u.className='urgency calm'; }
+      return;
+    }
+
+    if(rem.ms<minMs){ minMs=rem.ms; nextIdx=i; }
+    const pv=prevD[i];
+    setNum(`D-d-${i}`,rem.d,pv.d); setNum(`D-h-${i}`,rem.h,pv.h);
+    setNum(`D-m-${i}`,rem.m,pv.m); setNum(`D-s-${i}`,rem.s,pv.s);
+    prevD[i]={d:rem.d,h:rem.h,m:rem.m,s:rem.s};
+
+    const b=document.getElementById(`bar-${i}`); if(b) b.style.width=pct.toFixed(2)+'%';
+    const p=document.getElementById(`pct-${i}`); if(p) p.textContent=pct.toFixed(1)+'% of prep window used';
+    const ug=urgency(rem);
+    const u=document.getElementById(`urg-${i}`); if(u){ u.textContent=ug.text; u.className=`urgency ${ug.cls}`; }
+  });
+
+  // stats
+  const fr=getRem(EXAMS[0].date);
+  const sd=document.getElementById('stat-days'); if(sd) sd.textContent=fr?fr.d:'0';
+  const sdone=document.getElementById('stat-done'); if(sdone) sdone.textContent=doneCount;
+  const srem=document.getElementById('stat-remain'); if(srem) srem.textContent=EXAMS.length-doneCount;
+
+  // ticker
+  if(nextIdx>=0){
+    const ex=EXAMS[nextIdx], rem=getRem(ex.date);
+    if(rem) document.getElementById('ticker-content').textContent=
+      `${ex.subject} ${ex.paper}  ·  ${rem.d}d ${pad(rem.h)}h ${pad(rem.m)}m ${pad(rem.s)}s  ·  ${fmtDate(ex.date)}  ·  You've got the time. Use it.`;
+  }
+
+  // footer
+  const last=EXAMS[EXAMS.length-1], lastRem=getRem(last.date);
+  if(lastRem){
+    const fd=document.getElementById('stat-freedom'); if(fd) fd.textContent=lastRem.d;
+    document.getElementById('footer-freedom').textContent=
+      `Freedom in: ${lastRem.d}d ${pad(lastRem.h)}h ${pad(lastRem.m)}m ${pad(lastRem.s)}s`;
+    document.getElementById('footer-msg').textContent=
+      `Last exam: ${fmtDate(last.date)}  ·  All times from your device clock  ·  Every second is a second you can use`;
+  } else {
+    const fd=document.getElementById('stat-freedom'); if(fd) fd.textContent='0';
+    document.getElementById('footer-freedom').textContent='All exams complete. You did it.';
+    document.getElementById('footer-msg').textContent='Results day is coming. You earned every mark.';
+  }
+}
+
+tick();
+setInterval(tick,1000);
+</script>
+</body>
+</html>
